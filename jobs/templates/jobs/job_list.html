@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Board</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            background:#f4f7fc;
+            min-height:100vh;
+            padding:40px 20px;
+        }
+
+        .container{
+            max-width:1200px;
+            margin:auto;
+        }
+
+        /* Header */
+        .header{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .header h1{
+            font-size:48px;
+            color:#1e293b;
+            margin-bottom:10px;
+        }
+
+        .header p{
+            color:#64748b;
+            font-size:18px;
+        }
+
+        /* Search */
+        .search-container{
+            margin-bottom:30px;
+        }
+
+        .search-form{
+            display:flex;
+            gap:10px;
+            max-width:700px;
+            margin:auto;
+        }
+
+        .search-input{
+            flex:1;
+            padding:15px 20px;
+            border:1px solid #dbe2ea;
+            border-radius:12px;
+            font-size:16px;
+            outline:none;
+        }
+
+        .search-input:focus{
+            border-color:#2563eb;
+        }
+
+        .search-btn{
+            padding:15px 25px;
+            border:none;
+            background:#2563eb;
+            color:white;
+            border-radius:12px;
+            cursor:pointer;
+            font-size:16px;
+            font-weight:600;
+        }
+
+        .search-btn:hover{
+            background:#1d4ed8;
+        }
+
+        /* Results Count */
+        .results{
+            text-align:center;
+            margin-bottom:25px;
+            color:#64748b;
+        }
+
+        /* Job Grid */
+        .job-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+            gap:25px;
+        }
+
+        /* Job Card */
+        .job-card{
+            background:white;
+            border-radius:18px;
+            padding:25px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+            transition:0.3s ease;
+            border:1px solid #e2e8f0;
+        }
+
+        .job-card:hover{
+            transform:translateY(-6px);
+            box-shadow:0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .badge{
+            display:inline-block;
+            background:#e0f2fe;
+            color:#0284c7;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:13px;
+            font-weight:600;
+            margin-bottom:15px;
+        }
+
+        .job-title{
+            font-size:22px;
+            color:#0f172a;
+            margin-bottom:15px;
+        }
+
+        .company{
+            color:#2563eb;
+            font-weight:600;
+            margin-bottom:10px;
+        }
+
+        .location{
+            color:#64748b;
+            margin-bottom:20px;
+        }
+
+        .apply-btn{
+            display:inline-block;
+            text-decoration:none;
+            background:#2563eb;
+            color:white;
+            padding:12px 20px;
+            border-radius:10px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .apply-btn:hover{
+            background:#1d4ed8;
+        }
+
+        /* Empty State */
+        .empty-state{
+            text-align:center;
+            background:white;
+            padding:50px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .empty-state h3{
+            color:#1e293b;
+            margin-bottom:10px;
+        }
+
+        .empty-state p{
+            color:#64748b;
+        }
+
+        @media(max-width:768px){
+            .search-form{
+                flex-direction:column;
+            }
+
+            .search-btn{
+                width:100%;
+            }
+
+            .header h1{
+                font-size:36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🚀 Job Board</h1>
+        <p>Find your dream job today</p>
+    </div>
+
+    <!-- Search Form -->
+    <div class="search-container">
+        <form method="GET" class="search-form">
+            <input
+                type="text"
+                name="q"
+                class="search-input"
+                placeholder="Search jobs (Python, Django, Developer...)"
+                value="{{ query|default:'' }}"
+            >
+
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+        </form>
+    </div>
+
+    <!-- Results Count -->
+    <div class="results">
+        Found {{ jobs.count }} job{{ jobs.count|pluralize }}
+    </div>
+
+    <!-- Job Cards -->
+    <div class="job-grid">
+
+        {% for job in jobs %}
+        <div class="job-card">
+
+            <span class="badge">New Opportunity</span>
+
+            <h3 class="job-title">
+                {{ job.title }}
+            </h3>
+
+            <p class="company">
+                🏢 {{ job.company }}
+            </p>
+
+            <p class="location">
+                📍 {{ job.location }}
+            </p>
+
+            {% if job.salary %}
+            <p style="margin-bottom:15px;font-weight:600;color:#16a34a;">
+                💰 {{ job.salary }}
+            </p>
+            {% endif %}
+
+            <a href="#" class="apply-btn">
+                Apply Now
+            </a>
+
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <h3>No Jobs Found 😔</h3>
+            <p>Try searching with different keywords.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
